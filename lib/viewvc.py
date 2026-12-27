@@ -2357,8 +2357,13 @@ def sort_file_data(file_data, roottype, sortdir, sortby, group_dirs):
                     )
 
         else:
-            # In case roottype is 'svn', we simply use sotrby key.
-            if sortby == "date":
+            # Both SVN backends set entry.rev to a string.
+            if sortby == "rev":
+
+                def key(x):
+                    return int(x.rev)
+
+            elif sortby == "date":
 
                 def key(x):
                     # latest date is first
