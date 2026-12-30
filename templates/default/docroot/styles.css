@@ -254,6 +254,8 @@ address { font-style: normal; display: inline; }
   background-color: #eeeeee;
   color: #505050;
   text-align: right;
+  -webkit-user-select: none;  /* Safari */
+  user-select: none;
 }
 .vc_file_line_author, .vc_file_line_rev {
   border-right-width: 1px;
